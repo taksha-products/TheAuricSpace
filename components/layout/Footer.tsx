@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/constants";
 
 const quickLinks = [
   { href: "/", label: "Home" },
@@ -84,17 +85,17 @@ function WhatsAppIcon({ size = 18 }: { size?: number }) {
 
 const socialLinks = [
   {
-    href: "https://instagram.com/theauricspace",
+    href: SITE_CONFIG.instagram,
     label: "Instagram",
     Icon: InstagramIcon,
   },
   {
-    href: "https://linkedin.com/company/theauricspace",
+    href: SITE_CONFIG.linkedin,
     label: "LinkedIn",
     Icon: LinkedinIcon,
   },
   {
-    href: "https://wa.me/91XXXXXXXXXX",
+    href: `https://wa.me/${SITE_CONFIG.whatsapp}`,
     label: "WhatsApp",
     Icon: WhatsAppIcon,
   },
@@ -124,7 +125,7 @@ export default function Footer() {
                 key={label}
                 href={href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label={label}
                 className="grid h-11 w-11 place-items-center rounded-full border border-ivory/15 text-ivory/80 transition-all duration-300 hover:border-auric-gold hover:text-auric-gold"
               >
@@ -181,7 +182,7 @@ export default function Footer() {
                 className="mt-0.5 flex-shrink-0 text-auric-gold"
                 aria-hidden
               />
-              <span>Canara Bank Car Street, Mangalore, Karnataka</span>
+              <span>{SITE_CONFIG.address}</span>
             </li>
             <li className="flex items-start gap-3">
               <Phone
@@ -190,12 +191,12 @@ export default function Footer() {
                 aria-hidden
               />
               <a
-                href="https://wa.me/91XXXXXXXXXX"
+                href={`https://wa.me/${SITE_CONFIG.whatsapp}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="transition-colors hover:text-auric-gold"
               >
-                WhatsApp: +91 XXXXXXXXXX
+                WhatsApp: {SITE_CONFIG.phone}
               </a>
             </li>
             <li className="flex items-start gap-3">
@@ -205,10 +206,10 @@ export default function Footer() {
                 aria-hidden
               />
               <a
-                href="mailto:hello@theauricspace.com"
+                href={`mailto:${SITE_CONFIG.email}`}
                 className="transition-colors hover:text-auric-gold"
               >
-                hello@theauricspace.com
+                {SITE_CONFIG.email}
               </a>
             </li>
           </ul>

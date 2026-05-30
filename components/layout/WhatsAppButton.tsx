@@ -1,6 +1,8 @@
 // lucide-react v1 dropped its WhatsApp brand icon, so we render the official
 // WhatsApp glyph as one filled SVG path (speech bubble + handset cutout) for a
 // crisp render at any size.
+import { SITE_CONFIG } from "@/lib/constants";
+
 function WhatsAppGlyph({ size = 30 }: { size?: number }) {
   return (
     <svg
@@ -22,7 +24,7 @@ type WhatsAppButtonProps = {
 };
 
 export default function WhatsAppButton({
-  phone = "91XXXXXXXXXX",
+  phone = SITE_CONFIG.whatsapp,
   message = "Hi! I'd like to discuss a project with The Auric Space.",
 }: WhatsAppButtonProps) {
   const href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
@@ -31,7 +33,7 @@ export default function WhatsAppButton({
     <a
       href={href}
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       className="group fixed bottom-4 right-4 z-50 flex items-center md:bottom-6 md:right-6"
     >

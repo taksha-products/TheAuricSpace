@@ -42,7 +42,7 @@ const projects: Project[] = [
 
 export default function Projects() {
   return (
-    <section className="relative bg-deep-black text-ivory">
+    <section className="relative overflow-hidden bg-deep-black text-ivory">
       <div className="container-px mx-auto max-w-7xl py-16 md:py-20 3xl:max-w-screen-2xl">
         {/* Heading: eyebrow → mb-3 → title → mb-4 → description */}
         <div className="flex max-w-3xl flex-col">
@@ -103,12 +103,6 @@ export default function Projects() {
               ))}
             </ul>
           </motion.div>
-
-          {/* Right-edge scroll hint, mobile only */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute right-0 top-0 bottom-12 w-12 bg-gradient-to-l from-deep-black to-transparent md:hidden"
-          />
 
           <p className="mt-2 text-center text-xs uppercase tracking-[0.22em] text-ivory/55 md:hidden">
             ← Swipe →

@@ -1,0 +1,20 @@
+const rateLimitMap = new Map<string, { count: number; lastReset: number }>();
+
+export function rateLimit(
+  key: string,
+  limit = 5,
+  windowMs = 60_000
+): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(key);
+
+  if (!record || now - record.lastReset > windowMs) {
+    rateLimitMap.set(key, { count: 1, lastReset: now });
+    return true;
+  }
+
+  if (record.count >= limit) return false;
+
+  record.count += 1;
+  return true;
+}

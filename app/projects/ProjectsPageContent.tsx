@@ -72,8 +72,9 @@ const projects: Project[] = [
     category: "Renovation",
     location: "Udupi, KA",
     year: "2023",
-    image: "/images/project-4.png",
-    gallery: ["/images/project-4.png", "/images/project-3.png"],
+    // TODO: Replace with real renovation after-photo
+    image: "/images/project-3.png",
+    gallery: ["/images/project-3.png", "/images/project-4.png"],
     description:
       "A complete interior overhaul of a 90s family home — opened-up living, upgraded services, modern kitchen and a refreshed material palette. The original layout's character was kept while the experience was brought up to today's standards.",
   },
@@ -180,10 +181,10 @@ export default function ProjectsPageContent() {
 
       {/* FILTER + GRID */}
       <section className="bg-ivory">
-        <div className="container-px mx-auto max-w-7xl py-12 md:py-20 lg:py-24 3xl:max-w-screen-2xl">
-          {/* Filter bar — horizontally scrollable on small phones, centered + wrap on tablet+ */}
+        <div className="container-px mx-auto max-w-7xl py-12 pb-20 md:py-20 md:pb-24 lg:py-24 lg:pb-28 3xl:max-w-screen-2xl">
+          {/* Filter bar — compact centered pill; horizontally scrollable on small phones */}
           <div className="scrollbar-hide -mx-4 overflow-x-auto px-4 md:mx-0 md:overflow-visible md:px-0">
-            <div className="flex w-max items-center justify-center gap-1 rounded-full border border-mist-grey/60 bg-white p-1 shadow-sm md:mx-auto md:w-auto md:flex-wrap md:p-1.5">
+            <div className="mx-auto flex w-max items-center justify-center gap-1 rounded-full border border-mist-grey/60 bg-white p-1 shadow-sm md:p-1.5">
               {FILTERS.map((filter) => {
                 const isActive = active === filter;
                 return (
@@ -191,7 +192,7 @@ export default function ProjectsPageContent() {
                     key={filter}
                     type="button"
                     onClick={() => setActive(filter)}
-                    className="relative shrink-0 rounded-full px-3 py-1.5 text-sm font-medium transition-colors md:px-5 md:py-2"
+                    className="relative shrink-0 rounded-full px-5 py-2 text-sm font-medium transition-colors"
                     aria-pressed={isActive}
                   >
                     {isActive ? (
@@ -226,7 +227,7 @@ export default function ProjectsPageContent() {
             variants={cardGrid}
             initial="hidden"
             animate="show"
-            className="mt-10 grid gap-4 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8 xl:gap-10"
+            className="mt-8 grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-8 xl:gap-10"
           >
             <AnimatePresence mode="popLayout">
               {filtered.map((project) => (
@@ -243,7 +244,7 @@ export default function ProjectsPageContent() {
                   <button
                     type="button"
                     onClick={() => setSelected(project)}
-                    className="relative block aspect-[4/5] w-full overflow-hidden rounded-2xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-auric-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
+                    className="relative block aspect-[4/3] w-full overflow-hidden rounded-2xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-auric-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ivory"
                     aria-label={`Open project: ${project.title}`}
                   >
                     <Image

@@ -40,9 +40,8 @@ const services: Service[] = [
       "Industrial sheds",
       "Turnkey project management",
     ],
-    image:
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Contemporary commercial office building with glass facade",
+    image: "/images/service-commercial.png",
+    imageAlt: "Commercial construction and office buildings by The Auric Space",
   },
   {
     title: "Interior Design",
@@ -68,9 +67,8 @@ const services: Service[] = [
       "Bathroom & kitchen upgrades",
       "Painting & finishing",
     ],
-    image:
-      "https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Construction worker on a renovation project",
+    image: "/images/service-renovation.png",
+    imageAlt: "Home renovation and remodelling by The Auric Space",
   },
   {
     title: "Architecture & Planning",
@@ -96,9 +94,8 @@ const services: Service[] = [
       "Water features",
       "Outdoor lighting",
     ],
-    image:
-      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1600&q=80",
-    imageAlt: "Modern home with landscaped garden and ambient outdoor lighting",
+    image: "/images/service-landscaping.png",
+    imageAlt: "Luxury landscaping and garden design by The Auric Space",
   },
 ];
 

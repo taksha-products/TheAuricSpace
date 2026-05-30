@@ -5,20 +5,21 @@ import Projects from "@/components/sections/Projects";
 import WhyUs from "@/components/sections/WhyUs";
 import Testimonials from "@/components/sections/Testimonials";
 import CTABanner from "@/components/sections/CTABanner";
+import { SITE_CONFIG } from "@/lib/constants";
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: "The Auric Space",
   description: "Premium construction, architecture and interior design company",
-  url: "https://www.theauricspace.com",
-  telephone: "+91XXXXXXXXXX",
+  url: SITE_CONFIG.siteUrl,
+  telephone: SITE_CONFIG.phone,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Canara Bank Car Street",
-    addressLocality: "Mangalore",
-    addressRegion: "Karnataka",
-    postalCode: "575001",
+    streetAddress: SITE_CONFIG.addressStreet,
+    addressLocality: SITE_CONFIG.addressLocality,
+    addressRegion: SITE_CONFIG.addressRegion,
+    postalCode: SITE_CONFIG.postalCode,
     addressCountry: "IN",
   },
   areaServed: ["Mangalore", "Bengaluru", "Mumbai", "Karnataka", "India"],
@@ -31,7 +32,7 @@ const localBusinessJsonLd = {
     "Landscaping",
   ],
   priceRange: "₹₹₹",
-  image: "https://www.theauricspace.com/images/og-image.jpg",
+  image: `${SITE_CONFIG.siteUrl}/images/og-image.jpg`,
 };
 
 export default function HomePage() {

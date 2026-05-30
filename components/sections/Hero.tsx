@@ -109,8 +109,8 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden
       >
-        <div className="hero-orb-1 absolute -left-32 -top-40 h-72 w-72 rounded-full bg-auric-gold/30 opacity-60 blur-3xl md:h-[28rem] md:w-[28rem] md:opacity-70" />
-        <div className="hero-orb-2 absolute -bottom-44 -right-24 h-80 w-80 rounded-full bg-champagne-gold/25 opacity-60 blur-3xl md:h-[34rem] md:w-[34rem] md:opacity-70" />
+        <div className="hero-orb-1 absolute -left-32 -top-40 h-72 w-72 rounded-full bg-auric-gold/30 opacity-30 blur-3xl md:h-[28rem] md:w-[28rem] md:opacity-70" />
+        <div className="hero-orb-2 absolute -bottom-44 -right-24 h-80 w-80 rounded-full bg-champagne-gold/25 opacity-30 blur-3xl md:h-[34rem] md:w-[34rem] md:opacity-70" />
       </div>
 
       <svg

@@ -194,10 +194,12 @@
 
 .marquee-rtl {
   animation: marquee-rtl 45s linear infinite;
+  will-change: transform;
 }
 
 .marquee-ltr {
   animation: marquee-ltr 55s linear infinite;
+  will-change: transform;
 }
 
 .marquee-track:hover {

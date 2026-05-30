@@ -145,11 +145,11 @@ export default function Testimonials() {
 
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-deep-black to-transparent md:w-40"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-16 bg-gradient-to-r from-deep-black to-transparent md:block md:w-40"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-deep-black to-transparent md:w-40"
+          className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-deep-black to-transparent md:block md:w-40"
         />
       </motion.div>
     </section>

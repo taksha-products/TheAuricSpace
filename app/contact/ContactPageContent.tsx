@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
+  ChevronDown,
   Clock,
   Loader2,
   Mail,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import PageHero from "@/components/ui/PageHero";
+import { SITE_CONFIG } from "@/lib/constants";
 
 const SERVICES = [
   "Residential Construction",
@@ -53,7 +55,9 @@ const fieldBase =
 // TODO: Replace with the exact Google Maps embed URL for your premises.
 // This non-API embed format works without a Google Maps API key.
 const MAP_EMBED_URL =
-  "https://www.google.com/maps?q=Canara%20Bank%20Car%20Street%2C%20Mangalore%2C%20Karnataka%20575001&t=&z=16&ie=UTF8&iwloc=&output=embed";
+  `https://www.google.com/maps?q=${encodeURIComponent(
+    SITE_CONFIG.address
+  )}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
 
 export default function ContactPageContent() {
   const [form, setForm] = useState<FormState>(initialForm);
@@ -127,7 +131,7 @@ export default function ContactPageContent() {
       {/* CONTACT BODY */}
       <section className="bg-ivory">
         <div className="container-px mx-auto max-w-7xl py-12 md:py-20 lg:py-24 xl:py-28 3xl:max-w-screen-2xl">
-          {/* On mobile, form first, info+map below. On md+, info+map left, form right. */}
+          {/* On mobile, info + map first, then the form. On md+, info+map left, form right. */}
           <div className="grid gap-8 md:grid-cols-2 md:gap-10 lg:gap-16">
             {/* LEFT — Info + Map */}
             <motion.div
@@ -135,7 +139,7 @@ export default function ContactPageContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="order-2 flex flex-col gap-8 md:order-1 md:gap-10"
+              className="flex flex-col gap-8 md:gap-10"
             >
               <div>
                 <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.32em] text-auric-gold">
@@ -162,9 +166,10 @@ export default function ContactPageContent() {
                   label="Studio Address"
                   value={
                     <>
-                      Canara Bank Car Street,
+                      {SITE_CONFIG.addressStreet},
                       <br />
-                      Mangalore, Karnataka 575001
+                      {SITE_CONFIG.addressLocality}, {SITE_CONFIG.addressRegion}{" "}
+                      {SITE_CONFIG.postalCode}
                     </>
                   }
                 />
@@ -173,28 +178,26 @@ export default function ContactPageContent() {
                   label="Phone"
                   value={
                     <a
-                      href="tel:+91XXXXXXXXXX"
+                      href={SITE_CONFIG.phoneHref}
                       className="transition-colors hover:text-auric-gold"
                     >
-                      +91 XXXXXXXXXX
+                      {SITE_CONFIG.phone}
                     </a>
                   }
                   hint="Mon–Sat, 9 AM – 6 PM IST"
                 />
-                {/* TODO: Replace +91 XXXXXXXXXX with the real phone number */}
                 <InfoBlock
                   icon={<Mail size={18} />}
                   label="Email"
                   value={
                     <a
-                      href="mailto:hello@theauricspace.com"
+                      href={`mailto:${SITE_CONFIG.email}`}
                       className="transition-colors hover:text-auric-gold"
                     >
-                      hello@theauricspace.com
+                      {SITE_CONFIG.email}
                     </a>
                   }
                 />
-                {/* TODO: Replace hello@theauricspace.com with the real email */}
                 <InfoBlock
                   icon={<Clock size={18} />}
                   label="Working Hours"
@@ -212,8 +215,8 @@ export default function ContactPageContent() {
               <div className="overflow-hidden rounded-2xl border border-mist-grey/60 shadow-sm">
                 <iframe
                   src={MAP_EMBED_URL}
-                  title="The Auric Space — Canara Bank Car Street, Mangalore"
-                  className="h-48 w-full border-0 md:h-64 lg:h-72"
+                  title={`The Auric Space — ${SITE_CONFIG.addressStreet}, ${SITE_CONFIG.addressLocality}`}
+                  className="h-64 w-full border-0 md:h-80"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
@@ -231,9 +234,9 @@ export default function ContactPageContent() {
                 delay: 0.1,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative order-1 md:order-2"
+              className="relative"
             >
-              <div className="rounded-3xl border border-mist-grey/60 bg-white p-5 shadow-sm sm:p-6 md:p-8 lg:p-10">
+              <div className="rounded-3xl border border-mist-grey/60 bg-white p-5 pb-8 shadow-sm sm:p-6 sm:pb-8 md:p-8 md:pb-8 lg:p-10 lg:pb-8">
                 <h3 className="font-heading text-2xl font-semibold text-deep-black md:text-3xl">
                   Send Us an Enquiry
                 </h3>
@@ -300,29 +303,12 @@ export default function ContactPageContent() {
                       htmlFor="service"
                       required
                     >
-                      <div className="relative">
-                        <select
-                          id="service"
-                          name="service"
-                          required
-                          disabled={submitting}
-                          value={form.service}
-                          onChange={(e) =>
-                            update("service", e.target.value as Service | "")
-                          }
-                          className={`${fieldBase} appearance-none pr-10`}
-                        >
-                          <option value="" disabled>
-                            Select a service
-                          </option>
-                          {SERVICES.map((service) => (
-                            <option key={service} value={service}>
-                              {service}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronGlyph />
-                      </div>
+                      <ServiceSelect
+                        id="service"
+                        value={form.service}
+                        disabled={submitting}
+                        onChange={(next) => update("service", next)}
+                      />
                     </Field>
 
                     <Field label="Your City" htmlFor="city">
@@ -447,21 +433,125 @@ function Field({
   );
 }
 
-function ChevronGlyph() {
+type ServiceSelectProps = {
+  id: string;
+  value: Service | "";
+  onChange: (next: Service | "") => void;
+  disabled?: boolean;
+};
+
+function ServiceSelect({ id, value, onChange, disabled }: ServiceSelectProps) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function handleClick(event: MouseEvent) {
+      if (
+        wrapperRef.current &&
+        !wrapperRef.current.contains(event.target as Node)
+      ) {
+        setOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [open]);
+
+  function selectOption(next: Service) {
+    onChange(next);
+    setOpen(false);
+    triggerRef.current?.focus();
+  }
+
   return (
-    <svg
-      aria-hidden
-      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-stone-grey"
-      width="14"
-      height="14"
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <polyline points="5 8 10 13 15 8" />
-    </svg>
+    <div ref={wrapperRef} className="relative w-full">
+      <button
+        ref={triggerRef}
+        id={id}
+        name="service"
+        type="button"
+        disabled={disabled}
+        onClick={() => setOpen((prev) => !prev)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        data-open={open || undefined}
+        className="flex min-h-12 w-full items-center justify-between gap-2 rounded-xl border-[1.5px] border-mist-grey bg-white px-4 py-3 text-base text-deep-black transition-all duration-200 focus:border-auric-gold focus:outline-none focus:[box-shadow:0_0_0_3px_rgba(200,155,43,0.15)] disabled:cursor-not-allowed disabled:opacity-60 data-[open]:border-auric-gold data-[open]:[box-shadow:0_0_0_3px_rgba(200,155,43,0.15)]"
+      >
+        <span
+          className={`truncate ${
+            value ? "text-deep-black" : "text-stone-grey/80"
+          }`}
+        >
+          {value || "Select a service"}
+        </span>
+        <motion.span
+          aria-hidden
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.2 }}
+          className="flex shrink-0 items-center text-auric-gold"
+        >
+          <ChevronDown size={18} />
+        </motion.span>
+      </button>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.ul
+            key="service-options"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            role="listbox"
+            aria-labelledby={id}
+            className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-auric-gold bg-deep-black shadow-[0_20px_40px_rgba(0,0,0,0.3)]"
+          >
+            {SERVICES.map((service, index) => {
+              const isSelected = value === service;
+              const isLast = index === SERVICES.length - 1;
+              return (
+                <li
+                  key={service}
+                  role="option"
+                  aria-selected={isSelected}
+                  className={isLast ? "" : "border-b border-white/[0.06]"}
+                >
+                  <button
+                    type="button"
+                    onClick={() => selectOption(service)}
+                    className={`flex w-full items-center gap-2 px-4 py-3 text-left text-sm transition-colors duration-150 hover:bg-auric-gold/15 hover:text-auric-gold focus:bg-auric-gold/15 focus:text-auric-gold focus:outline-none ${
+                      isSelected
+                        ? "bg-auric-gold/10 text-auric-gold"
+                        : "text-ivory"
+                    }`}
+                  >
+                    {isSelected ? (
+                      <span aria-hidden className="text-auric-gold">
+                        ●
+                      </span>
+                    ) : null}
+                    <span>{service}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </motion.ul>
+        ) : null}
+      </AnimatePresence>
+    </div>
   );
 }
