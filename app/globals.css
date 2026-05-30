@@ -1,0 +1,219 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --auric-gold: #C89B2B;
+  --champagne-gold: #D8BE73;
+  --sand-gold: #D1B46A;
+  --stone-grey: #A9A3A3;
+  --mist-grey: #C9CCCD;
+  --ivory-white: #F5F5F3;
+  --deep-black: #0A0A0A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Prevent horizontal overflow at any viewport width without breaking
+     intentionally-wider children (e.g. the testimonials marquee track,
+     which needs to be wider than its parent and is clipped via
+     overflow-hidden on its own ancestor). */
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  html,
+  body {
+    background-color: var(--ivory-white);
+    color: var(--deep-black);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Default fluid typography. Component-level Tailwind utilities (text-Nxl)
+     have higher specificity, so where a component sets explicit responsive
+     sizes, those win — these are sane defaults for unstyled headings/body. */
+  h1 {
+    font-size: clamp(2rem, 5vw, 6rem);
+  }
+  h2 {
+    font-size: clamp(1.5rem, 3.5vw, 3.5rem);
+  }
+  h3 {
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-syne), sans-serif;
+    letter-spacing: -0.01em;
+  }
+
+  body {
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  /* Images / video should never break the layout. */
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* iOS Safari zooms inputs whose font-size < 16px when focused. The 16px
+     floor here prevents that auto-zoom on every form control across the
+     site. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  ::selection {
+    background-color: var(--auric-gold);
+    color: var(--ivory-white);
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-4 md:px-6 lg:px-8 xl:px-12 3xl:px-24;
+  }
+
+  .section-py {
+    @apply py-12 md:py-16 lg:py-20 xl:py-24 3xl:py-28;
+  }
+
+  .gold-gradient-text {
+    background: linear-gradient(
+      90deg,
+      var(--auric-gold) 0%,
+      var(--champagne-gold) 50%,
+      var(--sand-gold) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Hide scrollbar but keep the element scrollable (used by horizontal
+     scroll containers like the projects rail and mobile filter bar). */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Clamp text to N lines (used by testimonials). */
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@keyframes wa-pulse-ring {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: wa-pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes hero-orb-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(40px, -50px, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-30px, 40px, 0) scale(0.94);
+  }
+}
+
+@keyframes hero-orb-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-60px, -40px, 0) scale(1.12);
+  }
+}
+
+.hero-orb-1 {
+  animation: hero-orb-1 14s ease-in-out infinite;
+}
+
+.hero-orb-2 {
+  animation: hero-orb-2 18s ease-in-out infinite;
+}
+
+@keyframes marquee-rtl {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-ltr {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-rtl {
+  animation: marquee-rtl 45s linear infinite;
+}
+
+.marquee-ltr {
+  animation: marquee-ltr 55s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-orb-1,
+  .hero-orb-2,
+  .wa-pulse-ring,
+  .marquee-rtl,
+  .marquee-ltr {
+    animation: none;
+  }
+}
